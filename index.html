@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>personal website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الشريط العلوي */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a69bd);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f8c291;
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        /* قسم الرئيسي */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .home-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4a69bd;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            text-decoration: none;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .btn:hover {
+            background: #3c58a8;
+            transform: translateY(-3px);
+        }
+
+        /* قسم الخبرات */
+        #experience {
+            background-color: #fff;
+        }
+
+        .experience-item {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-left: 4px solid #4a69bd;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .experience-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .experience-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .experience-item p {
+            color: #666;
+        }
+
+        /* قسم التعليم */
+        #education {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .education-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .education-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .education-content ul {
+            list-style: none;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .education-content li {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+       
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+    
+
+        /* تأثيرات للعناصر عند التمرير */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Abdelhai Dikha</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home">
+        <div class="container">
+            <div class="home-content">
+                <h1>Digital Innovations</h1>
+                <p>I'm Abdelhai Daikha, a committed student, with a Baccalaureate diploma and a strong interest in the fields of Artificial Intelligence, Computer Science, and Data Science. </p>
+               <p>I have earned certifications in machine learning, data analytics, cybersecurity, and cloud AIs, and I enjoy using these skills in real projects. </p>
+                <a href="#experience" class="btn">Explore More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخبرات -->
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-item">
+                <h3>Data Analytics Virtual Internship (Forage)</h3>
+                
+                <p>Completed a simulation focused on analyzing business datasets.</p>
+                <p>Built interactive dashboards using Python and Streamlit.</p>
+            </div>
+            <div class="experience-item">
+                <h3>Cybersecurity Virtual Internship (Forage)</h3>
+                <p>Gained hands-on practice in assessing security risks.</p>
+                <p>Developed a password strength checker application to enhance awareness of safe practices.</p>
+            </div>
+            <div class="experience-item">
+                <h3>AWS Machine Learning Exam Preparation</h3>
+                <p>Learned ML fundamentals including data preprocessing, model training, and evaluation.</p>
+                <p>Applied concepts in building a Random Forest classifier for iris flower classification.</p>
+            </div>
+            <div class="experience-item">
+                <h3>Google Cloud AI Training</h3>
+                <p>Explored cloud-based AI tools and their applications.</p>
+                <p>Integrated concepts into small projects combining cloud computing and data analytics.</p>
+            </div>
+            <div class="experience-item">
+                <h3>Language Learning Chatbot Project</h3>
+                <p>Designed and deployed an interactive chatbot supporting Arabic, English, French, and Romanian vocabulary practice.</p>
+                <p>Implemented CSV-based word banks and exercises with Streamlit.</p>
+            </div>
+            <div class="experience-item">
+                <h3>Sales Data Analysis Project</h3>
+                <p>Created a sales data dashboard for visualizing KPIs, monthly trends, and regional performance.</p>
+                <p>Used Python, Pandas, and Plotly for data analytics and visualization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التعليم -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-content">
+                <ul>
+                    <li>Bachelor's degree holder</li>
+                    <li>Relevant Courses Curriculum Development, Educational Psychology</li>
+                    <li>Specialization: Electronics, My interests: Data Science & Analytics, Machine Learning</li>
+                    <li>Certifications: AWS Certified Machine Learning, Innovating with Google Cloud AI , ...</li>
+                </ul>
+                <p style="margin-top: 30px; font-weight: bold;">Academic Background</p>
+            </div>
+        </div>
+    </section>
+    <!-- قسم الاتصال -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <div class="contact-content">
+ 
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- JavaScript للتحكم في تأثيرات التمرير -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثيرات الظهور عند التمرير
+            const experienceItems = document.querySelectorAll('.experience-item');
+            const educationContent = document.querySelector('.education-content');
+            
+            // مراقب العناصر عند التمرير
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            // مراقبة عناصر الخبرة
+            experienceItems.forEach(item => {
+                observer.observe(item);
+            });
+            
+            // مراقبة محتوى التعليم
+            observer.observe(educationContent);
+            
+            // إضافة تأثير التمرير السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script><!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My professional projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #4a69bd;
+            --accent1: #3498db;
+            --accent2: #e74c3c;
+            --accent3: #9b59b6;
+            --accent4: #2ecc71;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الشريط العلوي */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f8c291;
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        /* قسم الرئيسي */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .home-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            text-decoration: none;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* قسم المشاريع */
+        #projects {
+            background-color: #fff;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .project-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .project-link:hover {
+            background: var(--primary);
+        }
+
+        /* تخصيص ألوان البطاقات حسب المشروع */
+        .project-card:nth-child(1) {
+            border-top: 5px solid var(--accent1);
+        }
+
+        .project-card:nth-child(2) {
+            border-top: 5px solid var(--accent2);
+        }
+
+        .project-card:nth-child(3) {
+            border-top: 5px solid var(--accent3);
+        }
+
+        .project-card:nth-child(4) {
+            border-top: 5px solid var(--accent4);
+        }
+
+        /* التذييل */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent1);
+        }
+
+        /* تأثيرات للعناصر عند التمرير */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Abdelhai Daikha</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contct me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home">
+        <div class="container">
+            <div class="home-content">
+                <h1>My professional projects</h1>
+                <p>Explore a range of innovative projects you have developed using the latest technologies and software methods.
+
+</p>
+                <a href="#projects" class="btn">Explore projects
+
+</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشاريع -->
+    <section id="projects">
+        <div class="container">
+            <h2>المشاريع</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="project-content">
+                        <h3>📊 Student grade analysis board
+</h3>
+           <p> An integrated web application for analyzing and visualizing student grades with the ability to generate detailed reports and statistics.
+
+</p>
+                        <a href="https://dashboard-jvxbykupwn42l8dsphyvje.streamlit.app/" target="_blank" class="project-link">View the project</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="project-content">
+                        <h3>🌍 Chatbot for language learning
+</h3>
+                        <p>Interactive chatbot for language learning with support for personalized vocabulary and tracking learning progress.
+
+
+
+</p>
+                        <a href="https://chatbot-juhev8xfr4kwf4qvdyduyq.streamlit.app/" target="_blank" class="project-link">View the project</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="project-content">
+                        <h3>🔒 Password strength checker</h3>
+                        <p>An advanced tool for checking password strength and providing tips for improving digital security.
+
+</p>
+                        <a href="https://chatbot-bwu5y3nykvdszyszvxe2ea.streamlit.app/" target="_blank" class="project-link">View the project</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="project-content">
+                        <h3>🌸 Iris classification application
+</h3>
+                        <p>An artificial intelligence model for classifying iris flowers based on their characteristics using machine learning algorithms.
+
+</p>
+                        <a href="https://4jfwwnpi65shsfmgxmqxsa.streamlit.app/" target="_blank" class="project-link">View the project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+        <div class="header">
+            <h1>contact information</h1>
+            <p>Contact us easily with the following information:</p>
+        </div>
+        
+        <div class="contact-info">
+            <div class="contact-item" onclick="copyToClipboard('+213541847962')">
+                <div class="icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="details">
+                    <h3>Phone number</h3>
+                    <p id="phone">+213 541847962</p>
+                </div>
+            </div>
+            
+            <div class="contact-item" onclick="copyToClipboard('abdelhaidaikha@gmail.com')">
+                <div class="icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="details">
+                    <h3>Email</h3>
+                    <p id="email">abdelhaidaikha@gmail.com</p>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+
+    <!-- JavaScript للتحكم في تأثيرات التمرير -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثيرات الظهور عند التمرير
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            // مراقب العناصر عند التمرير
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            // مراقبة بطاقات المشاريع
+            projectCards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // إضافة تأثير التمرير السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+</body>
+</html>
